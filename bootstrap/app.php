@@ -11,6 +11,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // atrás do Cloudflare/Nginx: respeita X-Forwarded-Proto para gerar links https
+        $middleware->trustProxies(at: '*');
         $middleware->alias([
             'account' => \App\Http\Middleware\ResolveAccount::class,
             'superadmin' => \App\Http\Middleware\EnsureSuperAdmin::class,
