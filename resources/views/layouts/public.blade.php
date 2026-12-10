@@ -23,7 +23,7 @@
     </script>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
-    <link href="{{ asset('css/landing.css') }}?v=2" rel="stylesheet">
+    <link href="{{ asset('css/landing.css') }}?v=3" rel="stylesheet">
 @endpush
 
 @section('body')
@@ -42,7 +42,7 @@
                 <i class="bi bi-sun-fill"></i><i class="bi bi-moon-stars-fill"></i>
             </button>
             @auth
-                <a href="{{ route('app.dashboard') }}" class="lp-btn lp-btn-primary lp-btn-sm">Meu painel</a>
+                <a href="{{ route(\App\Http\Controllers\PublicController::panelRoute()) }}" class="lp-btn lp-btn-primary lp-btn-sm">Ir para o painel <i class="bi bi-arrow-right"></i></a>
             @else
                 <a href="{{ route('login') }}" class="lp-link d-none d-sm-inline">Entrar</a>
                 <a href="{{ route('register') }}" class="lp-btn lp-btn-primary lp-btn-sm">{{ Brand::text('cta_label') }}</a>

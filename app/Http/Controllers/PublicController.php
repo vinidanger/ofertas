@@ -8,15 +8,19 @@ class PublicController extends Controller
 {
     public function home()
     {
-        if (auth()->check()) {
-            return redirect()->route(auth()->user()->is_super_admin && !auth()->user()->accounts()->exists() ? 'admin.dashboard' : 'app.dashboard');
-        }
         return view('public.home', ['plans' => $this->plans()]);
     }
 
     public function pricing()
     {
         return view('public.pricing', ['plans' => $this->plans()]);
+    }
+
+    /** Rota do painel certo para quem está logado (ADM sem conta própria vai ao ADM). */
+    public static function panelRoute(): string
+    {
+        $user = auth()->user();
+        return $user && $user->is_super_admin && !$user->accounts()->exists() ? 'admin.dashboard' : 'app.dashboard';
     }
 
     protected function plans()

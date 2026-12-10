@@ -39,6 +39,10 @@ class BrandController extends Controller
         foreach (Brand::TEXTS as $key => $_) {
             $rules[$key] = ['nullable', 'string', 'max:400'];
         }
+        foreach (Brand::LEGAL as $key => $_) {
+            $rules[$key] = ['nullable', 'string', 'max:255'];
+        }
+        $rules['legal_email'][] = 'email';
         $data = $request->validate($rules, [
             'accent.regex' => 'Cor inválida. Use o formato #RRGGBB.',
             '*.mimes' => 'Envie a imagem em PNG, JPG ou WEBP.',
@@ -54,6 +58,10 @@ class BrandController extends Controller
             $value = trim((string) ($data[$key] ?? ''));
             // igual ao padrão = não grava (assim melhorias futuras no texto padrão continuam valendo)
             PlatformSetting::setValue('brand_' . $key, $value === '' || $value === $default ? null : $value);
+        }
+
+        foreach (Brand::LEGAL as $key => $_) {
+            PlatformSetting::setValue('brand_' . $key, trim((string) ($data[$key] ?? '')) ?: null);
         }
 
         foreach (self::IMAGES as $field) {

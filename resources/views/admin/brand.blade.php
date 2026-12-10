@@ -90,6 +90,20 @@
                 <div class="form-text mt-2">Campo em branco usa o texto padrão (mostrado em cinza).</div>
             </div>
         </div>
+        <div class="card mb-4">
+            <div class="card-header">Dados jurídicos (termos e privacidade)</div>
+            <div class="card-body">
+                <div class="row g-3">
+                    @foreach (Brand::LEGAL as $key => [$label, $hint])
+                        <div class="{{ in_array($key, ['legal_name', 'legal_address', 'legal_email']) ? 'col-12' : 'col-md-6' }}">
+                            <label class="form-label">{{ $label }}</label>
+                            <input name="{{ $key }}" class="form-control" maxlength="255" value="{{ old($key, Brand::get($key)) }}" placeholder="{{ $hint }}" @if ($key === 'legal_email') type="email" @endif>
+                        </div>
+                    @endforeach
+                </div>
+                <div class="form-text mt-2">Aparecem nas páginas <a href="{{ route('terms') }}" target="_blank">Termos de uso</a> e <a href="{{ route('privacy') }}" target="_blank">Política de privacidade</a>. A LGPD e o Código de Defesa do Consumidor exigem identificar quem presta o serviço: preencha todos.</div>
+            </div>
+        </div>
         <button class="btn btn-primary">Salvar marca e landing</button>
         <a href="{{ route('home') }}?preview=1" target="_blank" class="btn btn-light border ms-2"><i class="bi bi-box-arrow-up-right"></i> Ver landing</a>
     </div>

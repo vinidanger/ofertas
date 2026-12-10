@@ -24,6 +24,16 @@ class Brand
         'footer_text' => ['Texto do rodapé', 'Automação de ofertas com link de afiliado para grupos de WhatsApp. Não somos afiliados à Shopee, ao Mercado Livre nem ao WhatsApp.', 3],
     ];
 
+    /** Dados jurídicos usados nos termos e na política de privacidade: chave => [rótulo, dica] */
+    public const LEGAL = [
+        'legal_name' => ['Razão social (ou nome completo, se pessoa física)', 'Ex.: Fulano Tecnologia LTDA'],
+        'legal_document' => ['CNPJ (ou CPF)', 'Ex.: 00.000.000/0001-00'],
+        'legal_address' => ['Endereço completo', 'Rua, número, bairro, cidade/UF, CEP'],
+        'legal_email' => ['E-mail de contato e do encarregado de dados (LGPD)', 'Ex.: privacidade@seudominio.com.br'],
+        'legal_forum' => ['Foro (cidade/UF da sede)', 'Ex.: São Paulo/SP'],
+        'legal_updated' => ['Data da última atualização dos documentos', 'Ex.: 10/12/2026'],
+    ];
+
     public const THEMES = ['auto' => 'Automático (segue o aparelho)', 'light' => 'Claro', 'dark' => 'Escuro'];
 
     public static function get(string $key, mixed $default = null): mixed
@@ -42,6 +52,11 @@ class Brand
     }
 
     /** Título com o trecho de destaque envolvido em <span class="hl"> (texto escapado). */
+    public static function legal(string $key): string
+    {
+        return trim((string) self::get($key));
+    }
+
     public static function heroTitleHtml(): string
     {
         $title = e(self::text('hero_title'));

@@ -106,4 +106,29 @@ class BrandTest extends TestCase
         $client = User::create(['name' => 'Cliente', 'email' => 'cli@teste.com', 'password' => 'segredo123']);
         $this->actingAs($client)->put(route('admin.brand.update'), ['theme' => 'dark'])->assertForbidden();
     }
+
+    public function test_logged_user_can_open_landing(): void
+    {
+        $user = \App\Models\User::first();
+        $this->actingAs($user)->get('/')->assertOk()->assertSee('Ir para o painel');
+    }
+
+    public function test_legal_pages_show_company_data_without_draft_notice(): void
+    {
+        \App\Models\PlatformSetting::setValue('brand_legal_name', 'Empresa Teste LTDA');
+        \App\Models\PlatformSetting::setValue('brand_legal_document', '12.345.678/0001-90');
+        \App\Models\PlatformSetting::setValue('brand_legal_email', 'contato@teste.com.br');
+        \App\Models\PlatformSetting::setValue('brand_legal_forum', 'Campinas/SP');
+
+        foreach (['/termos', '/privacidade'] as $url) {
+            $this->get($url)->assertOk()
+                ->assertSee('Empresa Teste LTDA')
+                ->assertSee('CNPJ 12.345.678/0001-90')
+                ->assertSee('contato@teste.com.br')
+                ->assertDontSee('Texto-base')
+                ->assertDontSee('advogado');
+        }
+        $this->get('/termos')->assertSee('Campinas/SP')->assertSee('art. 49');
+        $this->get('/privacidade')->assertSee('art. 18')->assertSee('Marco Civil');
+    }
 }
